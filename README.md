@@ -35,7 +35,7 @@ Each device entry tracks key requirements and risk levels before you begin:
 ## Categories
 
 - [Video Game Consoles](#video-game-consoles) *(10 devices)*
-- [Home Automation](#home-automation) *(5 devices)*
+- [Home Automation](#home-automation) *(6 devices)*
 - [Household Appliances](#household-appliances) *(3 devices)*
 - [Media Players](#media-players) *(4 devices)*
 
@@ -178,6 +178,15 @@ Each device entry tracks key requirements and risk levels before you begin:
 - **Tools:** Torx T5 screwdriver, Plastic spudger / pry tool, Micro-USB cable (for DFU / omap_loader mode), Linux PC or Raspberry Pi
 - **Links:** [📖 Guide](https://github.com/codykociemba/NoLongerEvil-Thermostat) &nbsp;•&nbsp; [⚙️ CFW](https://github.com/codykociemba/NoLongerEvil-Thermostat)
 - **Notes:** Bypasses Google's discontinued cloud servers on older Nest units via USB DFU mode to inject a custom Linux kernel and local API, restoring local control and Home Assistant integration.
+
+---
+
+### Lenovo Smart Clock 2 / ThinkSmart View
+> **Type:** `Hardmod` &nbsp;|&nbsp; **Difficulty:** 🟡 Intermediate &nbsp;|&nbsp; **Firmware:** `1.0 - 11.0` &nbsp;|&nbsp; **Reversible:** No &nbsp;|&nbsp; **Brick Risk:** 🟡 Unlikely
+
+- **Tools:** USB-C data cable (hidden under the rear rubber/plastic cover), PC or Mac (with ADB and Fastboot / EDL tools), Plastic pry tool
+- **Links:** [📖 Guide](https://github.com/pgaskin/ThinkSmart-View-Mod) &nbsp;•&nbsp; [⚙️ CFW](https://lineageos.org/)
+- **Notes:** Unlocks the bootloader via USB EDL mode to strip Google Assistant/cloud dependencies and install standard Android or LineageOS, turning cheap smart displays into dedicated wall-mounted Home Assistant Companion dashboards.
 
 ---
 
