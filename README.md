@@ -34,7 +34,7 @@ Each device entry tracks key requirements and risk levels before you begin:
 
 ## Categories
 
-- [Video Game Consoles](#video-game-consoles) *(10 devices)*
+- [Video Game Consoles](#video-game-consoles) *(11 devices)*
 - [Home Automation](#home-automation) *(6 devices)*
 - [Household Appliances](#household-appliances) *(3 devices)*
 - [Media Players](#media-players) *(4 devices)*
@@ -42,6 +42,15 @@ Each device entry tracks key requirements and risk levels before you begin:
 ---
 
 ## Video Game Consoles
+
+---
+
+### NES Classic Edition
+> **Type:** `Softmod` &nbsp;|&nbsp; **Difficulty:** 🟢 Easy &nbsp;|&nbsp; **Firmware:** `1.0.2 - 1.0.3` &nbsp;|&nbsp; **Reversible:** Yes &nbsp;|&nbsp; **Brick Risk:** 🟡 Unlikely
+
+- **Tools:** Windows PC (or Mac/Linux via VM), Micro-USB data cable, hakchi2 CE
+- **Links:** [📖 Guide](https://nesclassicmods.com/how-to-add-more-games-to-nes-classic-mini/) &nbsp;•&nbsp; [⚙️ CFW](https://github.com/TeamShinkansen/Hakchi2-CE)
+- **Notes:** Ensure you use a Micro-USB cable capable of transferring data (not just charging). The included Nintendo power cable works for data. Always dump and back up your original kernel before flashing.
 
 ---
 
