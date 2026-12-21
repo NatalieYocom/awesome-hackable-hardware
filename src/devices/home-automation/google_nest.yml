@@ -5,7 +5,7 @@ firmware: "1.0 - 5.9"
 reversible: true
 brick: likely
 tools:
-- Torx T5 screwdriver
+- Torx T5 screwdriver 
 - Plastic spudger / pry tool
 - Micro-USB cable (for DFU / omap_loader mode)
 - Linux PC or Raspberry Pi
