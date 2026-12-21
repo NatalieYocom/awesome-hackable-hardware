@@ -1,3 +1,4 @@
+from dataclasses import dataclass
 import pathlib
 import re
 import yaml
@@ -6,8 +7,10 @@ SRC_DIR = pathlib.Path("src")
 DEVICES_DIR = SRC_DIR / "devices"
 TEMPLATE_FILE = SRC_DIR / "readme-source.md"
 README_FILE = pathlib.Path("README.md")
-PLACEHOLDER = "{{DEVICES}}"
+
+DEVICES_PLACEHOLDER = "{{DEVICES}}"
 TOC_PLACEHOLDER = "{{TOC}}"
+PLACEHOLDER_TOOLS = {"", "tool 1", "tool 2", "tool 3"}
 
 DIFFICULTY_BADGES = {
     "trivial": "🟢 Trivial",
@@ -23,38 +26,92 @@ BRICK_BADGES = {
     "likely": "🔴 Likely",
 }
 
+
+@dataclass(frozen=True)
+class Device:
+    name: str
+    mod_type: str
+    difficulty: str
+    firmware: str
+    reversible: str
+    brick: str
+    tools: str
+    guide_url: str
+    cfw_url: str
+    image_url: str
+    notes: str
+
+
 def slugify(text: str) -> str:
-    """Matches GitHub's exact heading anchor generation rules."""
+    """Match GitHub's heading anchor generation."""
     slug = text.strip().lower()
     slug = re.sub(r"[^\w\s-]", "", slug)
-    slug = re.sub(r"\s+", "-", slug)
-    return slug
+    return re.sub(r"\s+", "-", slug)
 
-def format_link(raw_url: str, label: str) -> str:
+
+def clean_url(raw_url: object) -> str:
     url = str(raw_url or "").strip()
     if not url or "example.com" in url:
         return ""
     if not url.startswith(("http://", "https://")):
-        url = f"https://{url}"
-    return f"[{label}]({url})"
+        return f"https://{url}"
+    return url
 
-def format_image(raw_img: str, alt_text: str) -> str:
-    img = str(raw_img or "").strip()
-    if not img or "example.com" in img:
-        return ""
-    return f'<img src="{img}" alt="{alt_text}" height="140" />'
 
-def format_difficulty(raw_diff: str) -> str:
-    val = str(raw_diff or "").strip()
-    if not val or val == "-":
+def format_badge(raw_value: object, badges: dict[str, str]) -> str:
+    value = str(raw_value or "").strip()
+    if not value or value == "-":
         return "-"
-    return DIFFICULTY_BADGES.get(val.lower(), val.capitalize())
+    return badges.get(value.lower(), value.capitalize())
 
-def format_brick(raw_brick: str) -> str:
-    val = str(raw_brick or "").strip()
-    if not val or val == "-":
-        return "-"
-    return BRICK_BADGES.get(val.lower(), val.capitalize())
+
+def format_reversible(raw_value: object) -> str:
+    if isinstance(raw_value, bool):
+        return "Yes" if raw_value else "No"
+    if isinstance(raw_value, str):
+        normalized = raw_value.strip().lower()
+        if normalized in {"true", "yes", "1"}:
+            return "Yes"
+        if normalized in {"false", "no", "0"}:
+            return "No"
+    return "-"
+
+
+def format_tools(raw_tools: object) -> str:
+    if isinstance(raw_tools, list):
+        items = [
+            str(tool).strip()
+            for tool in raw_tools
+            if str(tool).strip().lower() not in PLACEHOLDER_TOOLS
+        ]
+        return ", ".join(items)
+    value = str(raw_tools or "").strip()
+    return "" if value.lower() in PLACEHOLDER_TOOLS else value
+
+
+def parse_device(raw_data: dict) -> Device | None:
+    data = {str(k).strip().lower(): v for k, v in raw_data.items()}
+    name = str(data.get("name") or "").strip()
+    if not name:
+        return None
+
+    notes = str(data.get("notes") or "").strip()
+    notes = "" if notes.lower() == "example" else " ".join(notes.split())
+
+    return Device(
+        name=name,
+        mod_type=str(data.get("type") or "-").strip(),
+        difficulty=format_badge(data.get("difficulty"), DIFFICULTY_BADGES),
+        firmware=str(data.get("firmware") or "-").strip(),
+        reversible=format_reversible(data.get("reversible")),
+        brick=format_badge(data.get("brick"), BRICK_BADGES),
+        tools=format_tools(data.get("tools")),
+        guide_url=clean_url(data.get("guide")),
+        cfw_url=clean_url(data.get("cfw")),
+        image_url=clean_url(data.get("image")),
+        notes=notes,
+    )
+
 
 def get_category_heading(category_dir: pathlib.Path) -> str:
     name_file = category_dir / "foldername_"
@@ -64,120 +121,106 @@ def get_category_heading(category_dir: pathlib.Path) -> str:
             return custom_name
     return category_dir.name.replace("-", " ").title()
 
-def build():
+
+def load_categories(devices_dir: pathlib.Path) -> list[tuple[str, list[Device]]]:
+    if not devices_dir.exists():
+        return []
+
+    categories: list[tuple[str, list[Device]]] = []
+    for category_dir in sorted(p for p in devices_dir.iterdir() if p.is_dir()):
+        devices: list[Device] = []
+        for yml_file in sorted(category_dir.glob("*.yml")):
+            if yml_file.name.startswith("_"):
+                continue
+            raw_data = yaml.safe_load(yml_file.read_text(encoding="utf-8")) or {}
+            if not isinstance(raw_data, dict):
+                continue
+            device = parse_device(raw_data)
+            if device:
+                devices.append(device)
+
+        if devices:
+            devices.sort(key=lambda d: d.name.lower())
+            categories.append((get_category_heading(category_dir), devices))
+
+    return categories
+
+
+def render_toc(categories: list[tuple[str, list[Device]]]) -> str:
+    lines = ["## Categories", ""]
+    for heading, devices in categories:
+        count = len(devices)
+        noun = "device" if count == 1 else "devices"
+        lines.append(f"- [{heading}](#{slugify(heading)}) *({count} {noun})*")
+    return "\n".join(lines)
+
+
+def render_device_card(device: Device) -> str:
+    lines = [f"### {device.name}"]
+
+    if device.image_url:
+        lines.append(f'<img src="{device.image_url}" alt="{device.name}" height="140" />')
+        lines.append("")
+
+    lines.append(
+        f"> **Type:** `{device.mod_type}` &nbsp;|&nbsp; "
+        f"**Difficulty:** {device.difficulty} &nbsp;|&nbsp; "
+        f"**Firmware:** `{device.firmware}` &nbsp;|&nbsp; "
+        f"**Reversible:** {device.reversible} &nbsp;|&nbsp; "
+        f"**Brick Risk:** {device.brick}"
+    )
+
+    links = [
+        f"[{label}]({url})"
+        for label, url in (("📖 Guide", device.guide_url), ("⚙️ CFW", device.cfw_url))
+        if url
+    ]
+
+    meta_lines = [
+        ("Tools", device.tools),
+        ("Links", " &nbsp;•&nbsp; ".join(links)),
+        ("Notes", device.notes),
+    ]
+    for label, value in meta_lines:
+        if value:
+            lines.append(f"- **{label}:** {value}")
+
+    return "\n".join(lines)
+
+
+def render_categories(categories: list[tuple[str, list[Device]]]) -> str:
+    sections = []
+    for heading, devices in categories:
+        blocks = [f"## {heading}", *(render_device_card(d) for d in devices)]
+        sections.append("\n\n---\n\n".join(blocks))
+    return "\n\n<br>\n\n".join(sections)
+
+
+def inject_sections(template: str, toc: str, devices_md: str) -> str:
+    if TOC_PLACEHOLDER in template:
+        output = template.replace(TOC_PLACEHOLDER, toc)
+    else:
+        devices_md = f"{toc}\n\n---\n\n{devices_md}"
+        output = template
+
+    if DEVICES_PLACEHOLDER in output:
+        return output.replace(DEVICES_PLACEHOLDER, devices_md)
+    return f"{output.rstrip()}\n\n{devices_md}\n"
+
+
+def build() -> None:
     if not TEMPLATE_FILE.exists():
         raise FileNotFoundError(f"Missing template file: {TEMPLATE_FILE}")
 
-    template_content = TEMPLATE_FILE.read_text(encoding="utf-8")
-    categories_data = []
-
-    if DEVICES_DIR.exists():
-        for category_dir in sorted(p for p in DEVICES_DIR.iterdir() if p.is_dir()):
-            devices = []
-            for yml_file in sorted(category_dir.glob("*.yml")):
-                if yml_file.name.startswith("_"):
-                    continue
-                with open(yml_file, "r", encoding="utf-8") as f:
-                    raw_data = yaml.safe_load(f) or {}
-                    # Normalize keys to lowercase so capitalization/spaces never break fields
-                    data = {str(k).strip().lower(): v for k, v in raw_data.items()}
-                    if data.get("name"):
-                        devices.append(data)
-
-            if not devices:
-                continue
-
-            devices.sort(key=lambda d: str(d.get("name", "")).lower())
-            heading = get_category_heading(category_dir)
-            categories_data.append((heading, devices))
-
-    # Build clickable Table of Contents
-    toc_lines = ["## Categories\n"]
-    for heading, devices in categories_data:
-        anchor = slugify(heading)
-        count = len(devices)
-        label = "device" if count == 1 else "devices"
-        toc_lines.append(f"- [{heading}](#{anchor}) *({count} {label})*")
-    toc_block = "\n".join(toc_lines)
-
-    # Build formatted category sections
-    sections = []
-    for heading, devices in categories_data:
-        category_blocks = [f"## {heading}"]
-
-        for d in devices:
-            name = str(d.get("name", "Unknown")).strip()
-            mod_type = str(d.get("type") or "-").strip()
-            diff = format_difficulty(d.get("difficulty"))
-            fw = str(d.get("firmware") or "-").strip()
-
-            rev_val = d.get("reversible")
-            if isinstance(rev_val, str):
-                rev_val = rev_val.strip().lower() in ("true", "yes", "1")
-            reversible = "Yes" if rev_val is True else ("No" if rev_val is False else "-")
-
-            brick = format_brick(d.get("brick"))
-
-            raw_tools = d.get("tools") or []
-            if isinstance(raw_tools, list):
-                cleaned_tools = [
-                    str(t).strip()
-                    for t in raw_tools
-                    if str(t).strip() not in ("", "tool 1", "tool 2", "tool 3")
-                ]
-                tools = ", ".join(cleaned_tools)
-            else:
-                tools = str(raw_tools).strip()
-
-            guide_link = format_link(d.get("guide"), "📖 Guide")
-            cfw_link = format_link(d.get("cfw"), "⚙️ CFW")
-            links = " &nbsp;•&nbsp; ".join(l for l in (guide_link, cfw_link) if l)
-
-            raw_notes = str(d.get("notes") or "").strip()
-            notes = "" if raw_notes == "example" else raw_notes.replace("\n", " ")
-
-            image_tag = format_image(d.get("image"), name)
-
-            card = [f"### {name}"]
-            if image_tag:
-                card.append(image_tag + "\n")
-
-            card.append(
-                f"> **Type:** `{mod_type}` &nbsp;|&nbsp; "
-                f"**Difficulty:** {diff} &nbsp;|&nbsp; "
-                f"**Firmware:** `{fw}` &nbsp;|&nbsp; "
-                f"**Reversible:** {reversible} &nbsp;|&nbsp; "
-                f"**Brick Risk:** {brick}\n"
-            )
-
-            if tools:
-                card.append(f"- **Tools:** {tools}")
-            if links:
-                card.append(f"- **Links:** {links}")
-            if notes:
-                card.append(f"- **Notes:** {notes}")
-
-            category_blocks.append("\n".join(card))
-
-        sections.append("\n\n---\n\n".join(category_blocks))
-
-    generated_devices = "\n\n<br>\n\n".join(sections)
-
-    # Inject TOC and Devices into readme-source.md
-    output = template_content
-    if TOC_PLACEHOLDER in output:
-        output = output.replace(TOC_PLACEHOLDER, toc_block)
-    else:
-        # Automatically place TOC right above {{DEVICES}} if {{TOC}} wasn't specified
-        generated_devices = f"{toc_block}\n\n---\n\n{generated_devices}"
-
-    if PLACEHOLDER in output:
-        output = output.replace(PLACEHOLDER, generated_devices)
-    else:
-        output = output.rstrip() + "\n\n" + generated_devices + "\n"
+    template = TEMPLATE_FILE.read_text(encoding="utf-8")
+    categories = load_categories(DEVICES_DIR)
+    toc = render_toc(categories)
+    devices_md = render_categories(categories)
+    output = inject_sections(template, toc, devices_md)
 
     README_FILE.write_text(output, encoding="utf-8")
-    print(f"Successfully generated {README_FILE} with {len(categories_data)} categories.")
+    print(f"Successfully generated {README_FILE} with {len(categories)} categories.")
+
 
 if __name__ == "__main__":
     build()
