@@ -46,6 +46,8 @@ Each device entry tracks key requirements and risk levels before you begin:
 ---
 
 ### NES Classic Edition
+<img src="src/images/nesclassic.png" alt="NES Classic Edition" height="140" />
+
 > **Type:** `Softmod` &nbsp;|&nbsp; **Difficulty:** 🟢 Easy &nbsp;|&nbsp; **Firmware:** `1.0.2 - 1.0.3` &nbsp;|&nbsp; **Reversible:** Yes &nbsp;|&nbsp; **Brick Risk:** 🟡 Unlikely
 - **Tools:** Windows PC (or Mac/Linux via VM), Micro-USB data cable, hakchi2 CE
 - **Links:** [📖 Guide](https://nesclassicmods.com/how-to-add-more-games-to-nes-classic-mini/) &nbsp;•&nbsp; [⚙️ CFW](https://github.com/TeamShinkansen/Hakchi2-CE)
