@@ -10,5 +10,5 @@ tools:
 - hakchi2 CE
 guide: https://nesclassicmods.com/how-to-add-more-games-to-nes-classic-mini/
 cfw: https://github.com/TeamShinkansen/Hakchi2-CE
-image: 
+image: src/images/nesclassic.png
 notes: "Ensure you use a Micro-USB cable capable of transferring data (not just charging). The included Nintendo power cable works for data. Always dump and back up your original kernel before flashing."
