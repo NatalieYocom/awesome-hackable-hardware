@@ -54,7 +54,7 @@ Each device entry tracks key requirements and risk levels before you begin:
 ---
 
 ### Nintendo 3DS
-<img src="https://src/images/nintendo-3ds.png" alt="Nintendo 3DS" height="140" />
+<img src="src/images/nintendo-3ds.png" alt="Nintendo 3DS" height="140" />
 
 > **Type:** `Softmod` &nbsp;|&nbsp; **Difficulty:** 🟢 Easy &nbsp;|&nbsp; **Firmware:** `1.0.0 - 11.17.0` &nbsp;|&nbsp; **Reversible:** Yes &nbsp;|&nbsp; **Brick Risk:** 🟡 Unlikely
 - **Tools:** SD card (4GB or larger), SD card reader, PC, Mac, or Android device, Magnet (only required for ntrboot method)
@@ -64,7 +64,7 @@ Each device entry tracks key requirements and risk levels before you begin:
 ---
 
 ### Nintendo DSi
-<img src="https://src/images/nintendo-dsi.jpeg" alt="Nintendo DSi" height="140" />
+<img src="src/images/nintendo-dsi.jpeg" alt="Nintendo DSi" height="140" />
 
 > **Type:** `Softmod` &nbsp;|&nbsp; **Difficulty:** 🟢 Easy &nbsp;|&nbsp; **Firmware:** `1.4 - 1.4.5` &nbsp;|&nbsp; **Reversible:** Yes &nbsp;|&nbsp; **Brick Risk:** 🟡 Unlikely
 - **Tools:** SD card (2GB or larger, FAT32 formatted), SD card reader, PC or Mac
@@ -74,7 +74,7 @@ Each device entry tracks key requirements and risk levels before you begin:
 ---
 
 ### Nintendo Switch (OLED / Lite / V2)
-<img src="https://src/images/switch.png" alt="Nintendo Switch (OLED / Lite / V2)" height="140" />
+<img src="src/images/switch.png" alt="Nintendo Switch (OLED / Lite / V2)" height="140" />
 
 > **Type:** `Hardmod` &nbsp;|&nbsp; **Difficulty:** 🔴 Difficult &nbsp;|&nbsp; **Firmware:** `1.0.0 - 19.0.1` &nbsp;|&nbsp; **Reversible:** No &nbsp;|&nbsp; **Brick Risk:** 🔴 Likely
 - **Tools:** Picofly (RP2040) or Instinct-NX modchip, Soldering iron with fine tip and flux, Microscope or magnifying glass, Tri-wing and Phillips, microSD card
@@ -84,7 +84,7 @@ Each device entry tracks key requirements and risk levels before you begin:
 ---
 
 ### Nintendo Switch (Unpatched V1)
-<img src="https://src/images/switch.png" alt="Nintendo Switch (Unpatched V1)" height="140" />
+<img src="src/images/switch.png" alt="Nintendo Switch (Unpatched V1)" height="140" />
 
 > **Type:** `Softmod` &nbsp;|&nbsp; **Difficulty:** 🟡 Intermediate &nbsp;|&nbsp; **Firmware:** `1.0.0 - 19.0.1` &nbsp;|&nbsp; **Reversible:** Yes &nbsp;|&nbsp; **Brick Risk:** 🟡 Unlikely
 - **Tools:** RCM Jig, USB-C to USB-A/C data cable, microSD card (64GB or larger recommended), PC, Mac, or Android phone (payload injector)
@@ -94,7 +94,7 @@ Each device entry tracks key requirements and risk levels before you begin:
 ---
 
 ### Nintendo Wii
-<img src="https://src/images/wii.png" alt="Nintendo Wii" height="140" />
+<img src="src/images/wii.png" alt="Nintendo Wii" height="140" />
 
 > **Type:** `Softmod` &nbsp;|&nbsp; **Difficulty:** 🟢 Easy &nbsp;|&nbsp; **Firmware:** `4.3` &nbsp;|&nbsp; **Reversible:** Yes &nbsp;|&nbsp; **Brick Risk:** 🟡 Unlikely
 - **Tools:** SD card (2GB or larger, formatted to FAT32), SD card reader, Internet connection (for str2hax DNS exploit)
@@ -104,7 +104,7 @@ Each device entry tracks key requirements and risk levels before you begin:
 ---
 
 ### Nintendo Wii U
-<img src="https://src/images/wiiu.jpeg" alt="Nintendo Wii U" height="140" />
+<img src="src/images/wiiu.jpeg" alt="Nintendo Wii U" height="140" />
 
 > **Type:** `Softmod` &nbsp;|&nbsp; **Difficulty:** 🟢 Easy &nbsp;|&nbsp; **Firmware:** `5.5.0 - 5.5.6` &nbsp;|&nbsp; **Reversible:** Yes &nbsp;|&nbsp; **Brick Risk:** 🟡 Unlikely
 - **Tools:** SD card (32GB or larger recommended, FAT32 formatted), SD card reader, PC or Mac
@@ -114,7 +114,7 @@ Each device entry tracks key requirements and risk levels before you begin:
 ---
 
 ### PlayStation 4
-<img src="https://src/images/ps4.png" alt="PlayStation 4" height="140" />
+<img src="src/images/ps4.png" alt="PlayStation 4" height="140" />
 
 > **Type:** `Softmod` &nbsp;|&nbsp; **Difficulty:** 🟢 Easy &nbsp;|&nbsp; **Firmware:** `1.00 - 11.00` &nbsp;|&nbsp; **Reversible:** Yes &nbsp;|&nbsp; **Brick Risk:** 🟢 None
 - **Tools:** USB flash drive (exFAT formatted), Ethernet cable and PC (required for 9.03 - 11.00 PPPwn exploit)
@@ -124,7 +124,7 @@ Each device entry tracks key requirements and risk levels before you begin:
 ---
 
 ### PlayStation Vita
-<img src="https://src/images/vita.png" alt="PlayStation Vita" height="140" />
+<img src="src/images/vita.png" alt="PlayStation Vita" height="140" />
 
 > **Type:** `Softmod` &nbsp;|&nbsp; **Difficulty:** 🟢 Easy &nbsp;|&nbsp; **Firmware:** `3.60 - 3.74` &nbsp;|&nbsp; **Reversible:** Yes &nbsp;|&nbsp; **Brick Risk:** 🟡 Unlikely
 - **Tools:** Internet connection (for HENlo browser exploit), Official Sony Memory Card (required for OLED 1000 models), SD2Vita adapter + microSD card (recommended for storage)
@@ -134,7 +134,7 @@ Each device entry tracks key requirements and risk levels before you begin:
 ---
 
 ### Sony PlayStation 3
-<img src="https://src/images/ps3.png" alt="Sony PlayStation 3" height="140" />
+<img src="src/images/ps3.png" alt="Sony PlayStation 3" height="140" />
 
 > **Type:** `Softmod` &nbsp;|&nbsp; **Difficulty:** 🟢 Easy &nbsp;|&nbsp; **Firmware:** `4.80 - 4.91` &nbsp;|&nbsp; **Reversible:** Yes &nbsp;|&nbsp; **Brick Risk:** 🟡 Unlikely
 - **Tools:** USB flash drive (FAT32 formatted), PC or Mac, Internet connection on the PS3
@@ -144,7 +144,7 @@ Each device entry tracks key requirements and risk levels before you begin:
 ---
 
 ### Sony PlayStation Portable (PSP)
-<img src="https://src/images/psp.png" alt="Sony PlayStation Portable (PSP)" height="140" />
+<img src="src/images/psp.png" alt="Sony PlayStation Portable (PSP)" height="140" />
 
 > **Type:** `Softmod` &nbsp;|&nbsp; **Difficulty:** 🟢 Easy &nbsp;|&nbsp; **Firmware:** `6.60 - 6.61` &nbsp;|&nbsp; **Reversible:** Yes &nbsp;|&nbsp; **Brick Risk:** 🟢 None
 - **Tools:** Memory Stick PRO Duo (or microSD to Memory Stick adapter), Mini-USB cable or card reader, PC or Mac
@@ -158,7 +158,7 @@ Each device entry tracks key requirements and risk levels before you begin:
 ---
 
 ### Amazon Echo Dot (2nd Gen)
-<img src="https://src/images/alexagen2.png" alt="Amazon Echo Dot (2nd Gen)" height="140" />
+<img src="src/images/alexagen2.png" alt="Amazon Echo Dot (2nd Gen)" height="140" />
 
 > **Type:** `Softmod` &nbsp;|&nbsp; **Difficulty:** 🟡 Intermediate &nbsp;|&nbsp; **Firmware:** `FireOS 5 - FireOS 6` &nbsp;|&nbsp; **Reversible:** Yes &nbsp;|&nbsp; **Brick Risk:** 🔴 Likely
 - **Tools:** Micro-USB data cable, Linux or Windows PC, ADB and Fastboot tools, amonet exploit package
@@ -168,7 +168,7 @@ Each device entry tracks key requirements and risk levels before you begin:
 ---
 
 ### Google Nest Learning Thermostat (Gen 1 / Gen 2)
-<img src="https://src/images/nest.png" alt="Google Nest Learning Thermostat (Gen 1 / Gen 2)" height="140" />
+<img src="src/images/nest.png" alt="Google Nest Learning Thermostat (Gen 1 / Gen 2)" height="140" />
 
 > **Type:** `Hardmod` &nbsp;|&nbsp; **Difficulty:** 🔴 Difficult &nbsp;|&nbsp; **Firmware:** `1.0 - 5.9` &nbsp;|&nbsp; **Reversible:** Yes &nbsp;|&nbsp; **Brick Risk:** 🔴 Likely
 - **Tools:** Torx T5 screwdriver, Plastic spudger / pry tool, Micro-USB cable (for DFU / omap_loader mode), Linux PC or Raspberry Pi
@@ -186,7 +186,7 @@ Each device entry tracks key requirements and risk levels before you begin:
 ---
 
 ### Roborock / Dreame / Xiaomi Robot Vacuums
-<img src="https://src/images/roborock.webp" alt="Roborock / Dreame / Xiaomi Robot Vacuums" height="140" />
+<img src="src/images/roborock.webp" alt="Roborock / Dreame / Xiaomi Robot Vacuums" height="140" />
 
 > **Type:** `Hardmod` &nbsp;|&nbsp; **Difficulty:** 🟡 Intermediate &nbsp;|&nbsp; **Firmware:** `1.0.0 - 4.3.9` &nbsp;|&nbsp; **Reversible:** Yes &nbsp;|&nbsp; **Brick Risk:** 🟡 Unlikely
 - **Tools:** Varies per vaccum, see guide.
@@ -196,7 +196,7 @@ Each device entry tracks key requirements and risk levels before you begin:
 ---
 
 ### Wyze Cam (v2 / v3 / Pan v1 / Pan v2)
-<img src="https://src/images/wyze.png" alt="Wyze Cam (v2 / v3 / Pan v1 / Pan v2)" height="140" />
+<img src="src/images/wyze.png" alt="Wyze Cam (v2 / v3 / Pan v1 / Pan v2)" height="140" />
 
 > **Type:** `Softmod` &nbsp;|&nbsp; **Difficulty:** 🟢 Easy &nbsp;|&nbsp; **Firmware:** `4.9.1 - 4.36.11` &nbsp;|&nbsp; **Reversible:** Yes &nbsp;|&nbsp; **Brick Risk:** 🟢 None
 - **Tools:** microSD card (32GB or smaller, FAT32 formatted), microSD card reader, PC or Mac
