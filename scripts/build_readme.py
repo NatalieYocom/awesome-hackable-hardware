@@ -88,6 +88,13 @@ def format_tools(raw_tools: object) -> str:
     value = str(raw_tools or "").strip()
     return "" if value.lower() in PLACEHOLDER_TOOLS else value
 
+def clean_image_path(raw_img: object) -> str:
+    img = str(raw_img or "").strip()
+    if not img or "example.com" in img:
+        return ""
+    if img.startswith(("http://", "https://")):
+        return img
+    return img.lstrip("./")
 
 def parse_device(raw_data: dict) -> Device | None:
     data = {str(k).strip().lower(): v for k, v in raw_data.items()}
@@ -108,7 +115,7 @@ def parse_device(raw_data: dict) -> Device | None:
         tools=format_tools(data.get("tools")),
         guide_url=clean_url(data.get("guide")),
         cfw_url=clean_url(data.get("cfw")),
-        image_url=clean_url(data.get("image")),
+        image_url=clean_image_path(data.get("image")),
         notes=notes,
     )
 
